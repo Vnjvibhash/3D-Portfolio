@@ -143,6 +143,36 @@ interface OSContextValue {
 
 const OSContext = createContext<OSContextValue | null>(null);
 
+function computeCenteredBlankGeometry(
+  def: (typeof APP_REGISTRY)[AppId],
+  vw: number,
+  vh: number,
+  openCount: number
+): { position: WindowPosition; size: WindowSize } {
+  const widgetRight = vw > 1120 ? 364 : 320;
+  const blankLeft = vw > 960 ? widgetRight + 18 : 24;
+  const blankRight = vw - (vw > 860 ? 124 : 24);
+  const blankWidth = Math.max(360, blankRight - blankLeft);
+
+  const width = Math.min(def.defaultSize.width, Math.max(def.minSize.width, blankWidth));
+  const topBound = 46;
+  const bottomMargin = 98;
+  const usableH = Math.max(340, vh - topBound - bottomMargin);
+  const height = Math.min(def.defaultSize.height, usableH);
+
+  const slackX = Math.max(0, blankWidth - width);
+  const stagger = (openCount % 4) * 16;
+  // Bias slightly left (28% of slack) so the window sits squarely inside the centered blank space
+  const rawX = blankLeft + Math.round(slackX * 0.28) + stagger;
+  const x = Math.max(20, Math.min(rawX, vw - width - 20));
+
+  const slackY = Math.max(0, usableH - height);
+  const rawY = topBound + Math.round(slackY * 0.35) + stagger;
+  const y = Math.max(42, Math.min(rawY, vh - height - 96));
+
+  return { position: { x, y }, size: { width, height } };
+}
+
 function createInitialWindows(): AppWindowState[] {
   const finderDef = APP_REGISTRY.finder;
   const aboutDef = APP_REGISTRY.about;
@@ -329,20 +359,8 @@ export function OSProvider({ children }: { children: React.ReactNode }) {
         const existing = prev.find((w) => w.appId === appId);
         const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
         const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
-
-        const clampedWidth = Math.min(def.defaultSize.width, Math.max(360, vw - 48));
-        const clampedHeight = Math.min(
-          def.defaultSize.height,
-          Math.max(320, vh - 136)
-        );
-        const safeX = Math.max(
-          20,
-          Math.min(def.defaultOffset.x, vw - clampedWidth - 20)
-        );
-        const safeY = Math.max(
-          44,
-          Math.min(def.defaultOffset.y, vh - clampedHeight - 100)
-        );
+        const openCount = prev.filter((w) => w.isOpen && !w.isMinimized).length;
+        const freshGeom = computeCenteredBlankGeometry(def, vw, vh, openCount);
 
         if (existing) {
           if (!existing.isOpen) {
@@ -357,6 +375,8 @@ export function OSProvider({ children }: { children: React.ReactNode }) {
                   isOpen: true,
                   isMinimized: false,
                   zIndex: nextZ,
+                  position: w.isOpen ? w.position : freshGeom.position,
+                  size: w.isOpen ? w.size : freshGeom.size,
                   payload: payload ? { ...w.payload, ...payload } : w.payload,
                 }
               : w
@@ -372,8 +392,8 @@ export function OSProvider({ children }: { children: React.ReactNode }) {
           isMinimized: false,
           isMaximized: false,
           zIndex: nextZ,
-          position: { x: safeX, y: safeY },
-          size: { width: clampedWidth, height: clampedHeight },
+          position: freshGeom.position,
+          size: freshGeom.size,
           minSize: def.minSize,
           payload,
         };

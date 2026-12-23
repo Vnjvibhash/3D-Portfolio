@@ -26,9 +26,9 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     name: 'Finder',
     dockTitle: 'Finder — Projects & Files',
     tagline: 'Browse projects, experience, and portfolio files',
-    defaultSize: { width: 920, height: 590 },
+    defaultSize: { width: 860, height: 575 },
     minSize: { width: 640, height: 420 },
-    defaultOffset: { x: 96, y: 64 },
+    defaultOffset: { x: 396, y: 54 },
     pinnedInDock: true,
     menus: [
       {
@@ -72,9 +72,9 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     name: 'Notes',
     dockTitle: 'About & Experience',
     tagline: 'Biography, work timeline, and developer hardware specs',
-    defaultSize: { width: 840, height: 570 },
+    defaultSize: { width: 800, height: 555 },
     minSize: { width: 580, height: 400 },
-    defaultOffset: { x: 148, y: 82 },
+    defaultOffset: { x: 412, y: 58 },
     pinnedInDock: true,
     menus: [
       {
@@ -106,9 +106,9 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     name: 'Safari',
     dockTitle: 'Safari — Case Studies',
     tagline: 'Interactive live project demos & case studies',
-    defaultSize: { width: 960, height: 620 },
+    defaultSize: { width: 880, height: 595 },
     minSize: { width: 660, height: 440 },
-    defaultOffset: { x: 120, y: 54 },
+    defaultOffset: { x: 392, y: 50 },
     pinnedInDock: true,
     menus: [
       {
@@ -149,9 +149,9 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     name: 'Activity Monitor',
     dockTitle: 'Activity Monitor — Tech Stack',
     tagline: 'Technical capabilities, metrics, and engineering load',
-    defaultSize: { width: 820, height: 550 },
+    defaultSize: { width: 790, height: 540 },
     minSize: { width: 580, height: 400 },
-    defaultOffset: { x: 185, y: 94 },
+    defaultOffset: { x: 416, y: 64 },
     pinnedInDock: true,
     menus: [
       {
@@ -177,9 +177,9 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     name: 'Terminal',
     dockTitle: 'Terminal — Portfolio CLI',
     tagline: 'Interactive zsh shell with portfolio commands',
-    defaultSize: { width: 760, height: 490 },
+    defaultSize: { width: 740, height: 490 },
     minSize: { width: 520, height: 340 },
-    defaultOffset: { x: 215, y: 112 },
+    defaultOffset: { x: 428, y: 74 },
     pinnedInDock: true,
     menus: [
       {
@@ -205,9 +205,9 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     name: 'Mail',
     dockTitle: 'Mail — Contact & Hire',
     tagline: 'Send a direct message, inquiry, or connect online',
-    defaultSize: { width: 830, height: 560 },
+    defaultSize: { width: 800, height: 550 },
     minSize: { width: 580, height: 400 },
-    defaultOffset: { x: 168, y: 78 },
+    defaultOffset: { x: 412, y: 60 },
     pinnedInDock: true,
     menus: [
       {
@@ -232,9 +232,9 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     name: 'Preview',
     dockTitle: 'Preview — Resume.pdf',
     tagline: 'Interactive printable Resume & Curriculum Vitae',
-    defaultSize: { width: 790, height: 610 },
+    defaultSize: { width: 780, height: 590 },
     minSize: { width: 540, height: 420 },
-    defaultOffset: { x: 205, y: 58 },
+    defaultOffset: { x: 418, y: 50 },
     pinnedInDock: true,
     menus: [
       {
@@ -258,9 +258,9 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     name: 'System Settings',
     dockTitle: 'System Settings — Glass & Wallpaper',
     tagline: 'Customize Liquid Glass, theme, accent colors & wallpapers',
-    defaultSize: { width: 760, height: 530 },
+    defaultSize: { width: 750, height: 525 },
     minSize: { width: 560, height: 400 },
-    defaultOffset: { x: 230, y: 88 },
+    defaultOffset: { x: 426, y: 66 },
     pinnedInDock: true,
     menus: [
       {
@@ -289,7 +289,7 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     tagline: 'Archived prototypes & scrapped experiments',
     defaultSize: { width: 620, height: 420 },
     minSize: { width: 460, height: 320 },
-    defaultOffset: { x: 260, y: 120 },
+    defaultOffset: { x: 458, y: 86 },
     pinnedInDock: false,
     menus: [
       {
