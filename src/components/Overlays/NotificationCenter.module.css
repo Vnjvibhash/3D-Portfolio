@@ -1,0 +1,164 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-popover);
+}
+
+.drawer {
+  position: fixed;
+  top: calc(var(--menubar-height) + 8px);
+  right: 12px;
+  bottom: 92px;
+  width: 340px;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: macPopoverDrop 0.2s var(--ease-out-expo);
+}
+
+.widgetCard {
+  padding: 16px;
+}
+
+.calTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calWeekday {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-color);
+}
+
+.calIcon {
+  color: var(--text-tertiary);
+}
+
+.calDayNum {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.calMonth {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.statusCard {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.availIcon {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.availText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.availText strong {
+  font-size: 12.5px;
+}
+
+.availText span {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.sectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.clearBtn {
+  border: none;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+.notifCard {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notifTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.notifApp {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-color);
+}
+
+.notifMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notifTime {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.dismissBtn {
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary);
+  padding: 2px;
+  cursor: pointer;
+}
+
+.notifTitle {
+  font-size: 13px;
+}
+
+.notifBody {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.emptyNotifs {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}

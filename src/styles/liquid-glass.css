@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Liquid Glass Surface & Specular Material Primitives
+   ========================================================================== */
+
+.liquid-glass {
+  position: relative;
+  background: var(--glass-surface);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate))
+    brightness(var(--glass-brightness));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--elev-card-shadow),
+    inset 0 1.5px 0 0 var(--glass-specular-top),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 0 var(--glass-specular-bottom);
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim-highlight);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-capsule {
+  position: relative;
+  background: var(--glass-dock);
+  backdrop-filter: blur(var(--glass-blur-heavy)) saturate(210%)
+    brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) saturate(210%)
+    brightness(var(--glass-brightness));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  box-shadow:
+    var(--shadow-dock),
+    inset 0 2px 0 0 var(--glass-specular-top),
+    inset 0 -2px 0 0 var(--glass-specular-bottom);
+}
+
+.liquid-popover {
+  position: relative;
+  background: var(--glass-popover);
+  backdrop-filter: blur(var(--glass-blur-heavy)) saturate(205%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy)) saturate(205%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-popover);
+  box-shadow:
+    var(--shadow-popover),
+    inset 0 1.5px 0 0 var(--glass-specular-top),
+    inset 0 -2px 0 0 var(--glass-specular-bottom);
+}
+
+.liquid-card {
+  position: relative;
+  background: var(--glass-card);
+  backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--elev-card-shadow);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.28s var(--ease-mac),
+    border-color 0.24s var(--ease-mac),
+    background-color 0.24s var(--ease-mac);
+}
+
+.liquid-card:hover {
+  border-color: var(--glass-border);
+  transform: perspective(900px) translateY(-4px) translateZ(10px) rotateX(1.2deg);
+  box-shadow: var(--elev-card-hover-shadow);
+}
+
+[data-transparency="off"] .liquid-glass,
+[data-transparency="off"] .liquid-capsule,
+[data-transparency="off"] .liquid-popover,
+[data-transparency="off"] .liquid-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.liquid-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--glass-surface-subtle);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--elev-btn-shadow);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.18s var(--ease-spring),
+    background-color 0.18s var(--ease-mac),
+    border-color 0.18s var(--ease-mac),
+    box-shadow 0.18s var(--ease-mac);
+}
+
+.liquid-btn:hover {
+  background: var(--glass-surface-elevated);
+  border-color: var(--glass-border);
+  transform: translateY(-2px);
+  box-shadow: var(--elev-btn-hover-shadow);
+}
+
+.liquid-btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16), inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.liquid-btn-primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 100%),
+    var(--accent-color);
+  color: var(--accent-text-on);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 10px 22px -4px var(--accent-color-glow),
+    0 2.5px 0 0 rgba(0, 0, 0, 0.28),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.5);
+}
+
+.liquid-btn-primary:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 100%),
+    var(--accent-color);
+  filter: brightness(1.08);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 16px 30px -5px var(--accent-color-glow),
+    0 3px 0 0 rgba(0, 0, 0, 0.3),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.56);
+}
+
+.liquid-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-pill);
+  background: var(--glass-surface-subtle);
+  border: 1px solid var(--glass-border-subtle);
+  color: var(--text-secondary);
+}
+
+/* Refractive optical shimmer bar used along window & dock edges */
+.liquid-specular-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-specular-sheen::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  transform: rotate(24deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.liquid-specular-sheen:hover::after {
+  opacity: 1;
+}
+
+/* Native macOS Scrollbars */
+.mac-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 134, 150, 0.36) transparent;
+}
+
+.mac-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.mac-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mac-scroll::-webkit-scrollbar-thumb {
+  background: rgba(128, 134, 150, 0.36);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.mac-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 134, 150, 0.58);
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+
+/* Animations */
+@keyframes macWindowOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes macPopoverDrop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes macDockBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-14px);
+  }
+  65% {
+    transform: translateY(-4px);
+  }
+  82% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes liquidFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2.5%, 0) scale(1.04);
+  }
+}

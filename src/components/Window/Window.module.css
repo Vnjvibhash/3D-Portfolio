@@ -1,0 +1,270 @@
+.windowFrame {
+  position: fixed;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100dvh - 134px);
+  border-radius: var(--radius-window);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: macWindowOpen 0.24s var(--ease-spring);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.26s var(--ease-mac),
+    opacity 0.22s ease,
+    visibility 0.26s ease;
+  will-change: transform, opacity;
+}
+
+.smoothGeometry {
+  transition:
+    top 0.26s var(--ease-out-expo),
+    left 0.26s var(--ease-out-expo),
+    width 0.26s var(--ease-out-expo),
+    height 0.26s var(--ease-out-expo),
+    box-shadow 0.2s ease,
+    transform 0.26s var(--ease-mac),
+    opacity 0.22s ease,
+    visibility 0.26s ease;
+}
+
+.minimizedWindow {
+  opacity: 0;
+  transform: translateY(280px) scale(0.22);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.focused {
+  box-shadow:
+    var(--shadow-window-focused),
+    inset 0 2px 0 0 var(--glass-specular-top),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 -3px 0 0 var(--glass-specular-bottom);
+}
+
+.unfocused {
+  box-shadow:
+    var(--shadow-window-unfocused),
+    inset 0 1.5px 0 0 var(--glass-specular-top),
+    inset 0 -2px 0 0 var(--glass-specular-bottom);
+}
+
+.titleBar {
+  position: relative;
+  z-index: 30;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--glass-chrome);
+  border-bottom: 1px solid var(--glass-divider);
+  user-select: none;
+  cursor: grab;
+}
+
+.titleBar:active {
+  cursor: grabbing;
+}
+
+.trafficLights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.trafficBtn {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  padding: 0;
+  border: 0.5px solid rgba(0, 0, 0, 0.22);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+
+.trafficBtn:active {
+  transform: scale(0.9);
+}
+
+.closeBtn {
+  background: var(--traffic-red);
+  border-color: var(--traffic-red-border);
+}
+
+.minBtn {
+  background: var(--traffic-yellow);
+  border-color: var(--traffic-yellow-border);
+}
+
+.maxBtn {
+  background: var(--traffic-green);
+  border-color: var(--traffic-green-border);
+}
+
+.trafficMuted .trafficBtn {
+  background: rgba(148, 163, 184, 0.36);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.trafficGlyph {
+  opacity: 0;
+  color: rgba(15, 23, 42, 0.78);
+  transition: opacity 0.14s ease;
+}
+
+.trafficLights:hover .trafficGlyph {
+  opacity: 1;
+}
+
+.zoomWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tilePopover {
+  position: absolute;
+  top: 24px;
+  left: -4px;
+  width: 176px;
+  padding: 10px;
+  border-radius: 14px;
+  z-index: 40;
+  animation: macPopoverDrop 0.16s var(--ease-out-expo);
+}
+
+.tileHeading {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.tileOption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--glass-surface-subtle);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tileOption:hover {
+  background: var(--accent-color);
+  color: #ffffff;
+}
+
+.titleCluster {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.windowTitle {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.titleSpacer {
+  width: 54px;
+}
+
+.windowBody {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Resize Edge Zones */
+.resizeN,
+.resizeS {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 5px;
+  z-index: 8;
+}
+.resizeN {
+  top: 0;
+  cursor: ns-resize;
+}
+.resizeS {
+  bottom: 0;
+  cursor: ns-resize;
+}
+
+.resizeE,
+.resizeW {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  width: 5px;
+  z-index: 8;
+}
+.resizeE {
+  right: 0;
+  cursor: ew-resize;
+}
+.resizeW {
+  left: 0;
+  cursor: ew-resize;
+}
+
+.resizeNW,
+.resizeNE,
+.resizeSW,
+.resizeSE {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  z-index: 9;
+}
+.resizeNW {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+.resizeNE {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+.resizeSW {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+.resizeSE {
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+}

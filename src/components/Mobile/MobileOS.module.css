@@ -1,0 +1,241 @@
+.mobileShell {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobileShell {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.statusBar {
+  height: 44px;
+  padding: 6px 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+}
+
+.dynamicIsland {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(9, 11, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.islandLogo {
+  width: 16px;
+  height: 16px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 9999px;
+}
+
+.statusIcons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.homeBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mobileWidget {
+  border-radius: 24px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.widgetTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatarRing {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.widgetIdentity {
+  flex: 1;
+  min-width: 0;
+}
+
+.widgetIdentity h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.widgetIdentity p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.themePill {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--glass-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.widgetBio {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.spotlightBar {
+  width: 100%;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.appGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 10px;
+  perspective: 800px;
+}
+
+.appCell {
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.appCell:hover,
+.appCell:active {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.appCell span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
+  text-align: center;
+}
+
+.mobileDock {
+  margin-top: auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.dockBtn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.appSheet {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  animation: macWindowOpen 0.22s var(--ease-out-expo);
+}
+
+.sheetHeader {
+  height: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--glass-chrome);
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.backHomeBtn {
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+.sheetTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+
+.sheetSpacer {
+  width: 58px;
+}
+
+.sheetBody {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}

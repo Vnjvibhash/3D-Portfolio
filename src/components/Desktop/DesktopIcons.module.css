@@ -1,0 +1,98 @@
+.iconsGrid {
+  position: fixed;
+  top: calc(var(--menubar-height) + 20px);
+  right: 20px;
+  z-index: var(--z-desktop-icons);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  perspective: 800px;
+}
+
+.iconTile {
+  width: 90px;
+  padding: 8px 6px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.24s var(--ease-spring),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.22s ease;
+}
+
+.iconTile:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: perspective(700px) translateY(-5px) scale(1.06) rotateX(6deg);
+  box-shadow:
+    0 16px 28px -8px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.iconTile:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.selected {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.glyphWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: var(--accent-color);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+}
+
+.label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78);
+  text-align: center;
+  line-height: 1.25;
+  padding: 1px 6px;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+.selected .label {
+  background: var(--accent-color);
+  text-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .iconsGrid {
+    display: none;
+  }
+}

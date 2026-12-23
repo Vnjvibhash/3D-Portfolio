@@ -1,130 +1,36 @@
-# 🚀 3D Developer Portfolio
-## Overview
-**3D-Portfolio** is a modern, animated developer portfolio built with **React**, **Three.js**, and **TailwindCSS**, designed to help you stand out with immersive 3D visuals and smooth animations.  
-It blends creativity and technology to showcase your skills in a dynamic, interactive way.
+# Vivek Kumar — macOS Liquid Glass 3D Portfolio
 
-![3d Portfolio Screenshot GitHub](https://github.com/Vnjvibhash/3D-Portfolio/blob/main/public/assets/screenshots/3d-portfolio.png)
+An interactive **macOS Tahoe / Sequoia-inspired 3D Elevated Liquid Glass** portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Native CSS Modules + Lightning CSS** (zero Tailwind CSS).
 
----
+## Highlights
 
-## 📚 Table of Contents
+- **3D Elevated Liquid Glass UI**: Multi-tier spatial depth shadows, optical glass bevels, interactive pointer parallax wallpaper & floor grid, and 3D hover lift across cards, widgets, icons, and Dock.
+- **macOS Desktop Experience**:
+  - **Menu Bar**: Brand menu, active-app dynamic menus, `Open to Work` status pill, Wi-Fi, Battery, Spotlight (`⌘K`), Control Center, Notification Center, and live clock.
+  - **Desktop Widgets & Icons**: Live analog clock, snapshot metrics, profile card, featured project launcher, and clickable desktop shortcuts (`Portfolio HD`, `Projects`, `About_Me.md`, `Resume.pdf`, `Terminal.zsh`).
+  - **Window Management**: Drag, 8-direction resize, minimize with state preservation, maximize/zoom, double-click title bar zoom, and hover **Move & Resize** tiling (`Left`, `Right`, `Center`, `Fill`).
+  - **Smart Auto-Transparency**: Liquid Glass transparency automatically turns **Off** (switching to high-contrast solid surfaces) whenever 2 or more windows are open simultaneously, and restores cleanly when 0–1 windows remain open.
+  - **Default Welcome Banner**: Non-blocking Welcome notification on startup with one-click navigation to Projects and Experience.
+  - **Site-Wide Finder Search**: Search across the entire website—pages, 12 projects, 10 career experiences, education, skills, links, and OS actions—with Quick Look preview and one-click navigation.
+- **Interactive Portfolio Apps**:
+  - **Finder**: Site-wide search, Quick Look inspector, Grid/List views, Back/Forward history.
+  - **Notes (About & Experience)**: Bio, LinkedIn career timeline, Chandigarh University & Diploma education/honors, and "About This Mac" specs.
+  - **Safari**: Tabbed case-study viewer for all 12 projects with Reader View toggle.
+  - **Activity Monitor**: Engineering skill telemetry across Mobile, Web, Backend, and Design/Payments.
+  - **Terminal**: Interactive zsh CLI (`help`, `neofetch`, `projects`, `whoami`, `open <app>`, `theme dark|light`, `glass clear|tinted`, `wallpaper`, `clear`).
+  - **Mail**, **Preview (Printable Resume PDF)**, **System Settings**, **Trash**, **Launchpad**, **Mission Control**, and **Lock Screen**.
+- **Responsive Mobile Fallback**: Adapts to an iOS/iPadOS Liquid Glass home screen (`<= 768px`) with Dynamic Island status bar, Spotlight pill, app grid, Dock, and full-screen app sheets.
 
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Assets](#-assets)
-- [Contact Me](#-contact-me)
-- [Suggestions or Feedback](#-suggestions-or-feedback)
-- [Like This Project?](#-like-this-project)
+## Customization
 
----
+Edit **`src/data/portfolio.ts`** to customize identity details, avatar (`public/images/logo.jpg`), bio, projects, work experience, education, skills, and social links.
 
-## Why 3D-Portfolio?
-This project provides a visually engaging and performant portfolio site powered by **React Three Fiber**, **Drei**, and **Framer Motion**. With clean UI, smooth transitions, and responsive design, it helps developers present their work creatively and professionally.
-
----
-
-## ✨ Features
-- 🔥 **Immersive 3D Visuals:** Built with React Three Fiber & Drei for realistic, interactive 3D scenes.  
-- ⚡ **Smooth Animations:** Scroll-triggered transitions and effects using Framer Motion.  
-- 🎨 **Responsive Design:** TailwindCSS ensures a clean, adaptive UI on all devices.  
-- 💌 **Contact Form:** Integrated EmailJS for quick communication.  
-- 🧱 **Enhanced UI:** Magic UI & Aceternity UI components for modern design elements.  
-- 🚀 **Optimized Performance:** Fast build and dev environment powered by Vite.  
-
----
-
-## 🛠 Tech Stack
-
-| Tech              | Description                            |
-| ----------------- | -------------------------------------- |
-| React             | Front-end JavaScript library           |
-| Vite              | Fast bundler and dev environment       |
-| TailwindCSS       | Utility-first CSS framework            |
-| React Three Fiber | 3D rendering with Three.js in React    |
-| Drei              | Helpers and abstractions for R3F       |
-| Framer Motion     | Animation library for React            |
-| EmailJS           | Form handling and email integration    |
-| Aceternity UI     | Custom UI components                   |
-| Magic UI          | Prebuilt UI elements and design extras |
-
----
-
-## 📁 Project Structure
-
-```bash
-├── public/
-│   ├── assets/             # Images, textures, models
-│   ├── models/             # 3D ComputerDesk model
-│   └── logo.png
-├── src/
-│   ├── components/         # Reusable components
-│   ├── constants/          # Reusable datas
-│   ├── sections/           # Portfolio sections (Hero, About, etc.)
-│   ├── App.jsx             # Main app file
-│   ├── index.css           # Tailwind css
-│   └── main.jsx            # Entry point
-├── tailwind.config.js
-└── vite.config.js
-```
-
----
-
-## 🚀 Getting Started
-
-1. Clone the Repository
-
-```bash
-git clone https://github.com/Vnjvibhash/3D-Portfolio.git
-cd 3D-Portfolio
-```
-
-2. Install Dependencies
+## Development & Production
 
 ```bash
 npm install
+npm run dev      # Start Next.js Turbopack dev server
+npm run lint     # Run ESLint
+npm run build    # Build production bundle with Lightning CSS
+npm run start    # Start production server
 ```
-
-3. Run the Development Server
-
-```bash
-npm run dev
-```
-
-The app will be available at http://localhost:5173.
-
----
-
-## 🔗 Assets
-
-Assets used in the project can be found [here](https://github.com/Vnjvibhash/3D-Portfolio/public/models)
-
----
-
-## 📬 Contact Me
-
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://www.instagram.com/vivekajee/reels/)
-[![Static Badge](https://img.shields.io/badge/Youtube-%23FF0033?style=flat&logo=youtube)](https://www.youtube.com/@innovateria)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vivekajee/)
-
----
-
-## 💡 Suggestions or Feedback?
-
-Leave a comment on the [YouTube video](https://www.youtube.com/@innovateria) or open an issue here on GitHub.<br/>
-👉 What should I build next?
-
-- A complete E-commerce site
-
-- A fun App Clone (YouTube, Netflix, etc.)
-
-Or another interactive Portfolio
-
-Let me know!
-
----
-
-## ⭐ Like This Project?
-
-Star the repo and [subscribe](https://www.youtube.com/@innovateria??sub_confirmation=1) to the YouTube channel for more dev content!

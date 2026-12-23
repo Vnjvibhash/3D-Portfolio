@@ -1,0 +1,199 @@
+/* Shared split-pane, toolbar, sidebar, and typography styles for macOS Apps */
+
+.splitApp {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  color: var(--text-primary);
+}
+
+.sidebar {
+  width: 210px;
+  min-width: 190px;
+  background: var(--glass-sidebar);
+  border-right: 1px solid var(--glass-divider);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.sidebarSectionTitle {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  padding: 0 8px;
+  margin-bottom: 5px;
+  letter-spacing: 0.02em;
+}
+
+.sidebarGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebarItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sidebarItem:hover {
+  background: rgba(128, 134, 150, 0.14);
+  color: var(--text-primary);
+}
+
+.sidebarItemActive {
+  background: var(--accent-color-soft) !important;
+  color: var(--accent-color) !important;
+  font-weight: 600;
+}
+
+.mainPane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  height: 46px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--glass-divider);
+  background: var(--glass-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbarGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border-subtle);
+  min-width: 190px;
+}
+
+.searchField input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 12.5px;
+  width: 100%;
+}
+
+.scrollBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.statusBar {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 14px;
+  border-top: 1px solid var(--glass-divider);
+  background: var(--glass-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border-subtle);
+}
+
+.segBtn {
+  border: none;
+  background: transparent;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.segBtnActive {
+  background: var(--glass-surface-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--glass-surface-subtle);
+  border: 1px solid var(--glass-border-subtle);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+  .splitApp {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--glass-divider);
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .sidebarSectionTitle {
+    display: none;
+  }
+
+  .sidebarGroup {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .sidebarItem {
+    white-space: nowrap;
+    padding: 6px 10px;
+  }
+}

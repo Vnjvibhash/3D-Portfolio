@@ -1,0 +1,128 @@
+.wallpaperRoot {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-wallpaper);
+  overflow: hidden;
+  transition: background 0.7s var(--ease-mac);
+  pointer-events: none;
+}
+
+.tahoe-liquid {
+  background: radial-gradient(circle at 18% 18%, #38bdf8 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, #818cf8 0%, transparent 48%),
+    radial-gradient(circle at 52% 84%, #0284c7 0%, transparent 55%),
+    linear-gradient(135deg, #071330 0%, #0f2962 46%, #0c4a6e 100%);
+}
+
+.tahoe-liquid.lightMode {
+  background: radial-gradient(circle at 18% 18%, #7dd3fc 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, #a5b4fc 0%, transparent 48%),
+    radial-gradient(circle at 52% 84%, #38bdf8 0%, transparent 55%),
+    linear-gradient(135deg, #0ea5e9 0%, #2563eb 52%, #1e40af 100%);
+}
+
+.crimson-silk {
+  background: radial-gradient(circle at 22% 22%, #fb7185 0%, transparent 45%),
+    radial-gradient(circle at 80% 30%, #c026d3 0%, transparent 48%),
+    radial-gradient(circle at 46% 85%, #be123c 0%, transparent 55%),
+    linear-gradient(135deg, #1b050d 0%, #580b23 48%, #2a0a2e 100%);
+}
+
+.sequoia-sunrise {
+  background: radial-gradient(circle at 20% 20%, #fb923c 0%, transparent 46%),
+    radial-gradient(circle at 78% 28%, #f43f5e 0%, transparent 48%),
+    radial-gradient(circle at 52% 88%, #fde047 0%, transparent 52%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 52%, #9d174d 100%);
+}
+
+.sonoma-aurora {
+  background: radial-gradient(circle at 20% 24%, #34d399 0%, transparent 45%),
+    radial-gradient(circle at 80% 22%, #22d3ee 0%, transparent 46%),
+    radial-gradient(circle at 55% 84%, #0f766e 0%, transparent 55%),
+    linear-gradient(135deg, #031f1e 0%, #064e3b 48%, #0c4a6e 100%);
+}
+
+.obsidian-depth {
+  background: radial-gradient(circle at 22% 24%, rgba(99, 102, 241, 0.36) 0%, transparent 45%),
+    radial-gradient(circle at 80% 72%, rgba(225, 29, 72, 0.28) 0%, transparent 48%),
+    linear-gradient(135deg, #050507 0%, #11131d 52%, #181826 100%);
+}
+
+.liquidOrbOne,
+.liquidOrbTwo,
+.liquidOrbThree {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(85px);
+  opacity: 0.45;
+  animation: liquidFloat 22s ease-in-out infinite;
+}
+
+.liquidOrbOne {
+  width: 48vw;
+  height: 48vw;
+  top: -12vw;
+  left: -8vw;
+  background: rgba(255, 255, 255, 0.24);
+  translate: calc(var(--ptr-x, 0) * -18px) calc(var(--ptr-y, 0) * -14px);
+}
+
+.liquidOrbTwo {
+  width: 42vw;
+  height: 42vw;
+  bottom: -14vw;
+  right: -6vw;
+  background: var(--accent-color-glow);
+  animation-delay: -7s;
+  translate: calc(var(--ptr-x, 0) * 22px) calc(var(--ptr-y, 0) * 18px);
+}
+
+.liquidOrbThree {
+  width: 34vw;
+  height: 34vw;
+  top: 28%;
+  left: 44%;
+  background: rgba(56, 189, 248, 0.22);
+  animation-delay: -14s;
+  translate: calc(var(--ptr-x, 0) * -12px) calc(var(--ptr-y, 0) * 14px);
+}
+
+.horizonWaves {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  mix-blend-mode: overlay;
+  opacity: 0.78;
+  transform: translate3d(
+    calc(var(--ptr-x, 0) * -14px),
+    calc(var(--ptr-y, 0) * -10px),
+    0
+  );
+  transition: transform 0.2s ease-out;
+}
+
+.wallpaperRoot::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -24%;
+  height: 58%;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 48px;
+  transform: perspective(720px) rotateX(68deg) translate3d(calc(var(--ptr-x, 0) * -16px), 0, 0);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 72%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 72%);
+  pointer-events: none;
+}
+
+.brightnessDimmer {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  transition: opacity 0.15s ease;
+}

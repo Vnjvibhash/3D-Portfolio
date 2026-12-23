@@ -1,0 +1,132 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-mission);
+  background: rgba(8, 12, 24, 0.52);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  padding: 48px 36px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  animation: macPopoverDrop 0.2s var(--ease-out-expo);
+}
+
+.topStrip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spacePill {
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.windowsGrid {
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  perspective: 1100px;
+}
+
+.winCard {
+  border-radius: 20px;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transform-style: preserve-3d;
+  transition: transform 0.24s var(--ease-spring), border-color 0.2s ease,
+    box-shadow 0.24s ease;
+}
+
+.winCard:hover {
+  transform: perspective(900px) translateY(-6px) scale(1.04) rotateX(2deg);
+  border-color: var(--accent-color);
+  box-shadow: var(--elev-card-hover-shadow);
+}
+
+.winTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.winIdentity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.winIdentity strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.closeMini {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(148, 163, 184, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.closeMini:hover {
+  background: var(--traffic-red);
+  color: #ffffff;
+}
+
+.winBodyPreview {
+  height: 136px;
+  border-radius: 13px;
+  background: var(--glass-surface-subtle);
+  border: 1px solid var(--glass-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.winBodyPreview span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.minTag {
+  font-size: 10.5px !important;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--accent-color-soft);
+  color: var(--accent-color) !important;
+}
+
+.emptyBox {
+  margin-top: 80px;
+  text-align: center;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
