@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { OSProvider } from '@/context/OSContext';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 import '@/styles/tokens.css';
@@ -29,6 +30,7 @@ export default function RootLayout({
     >
       <body>
         <OSProvider>{children}</OSProvider>
+        <Analytics />
       </body>
     </html>
   );
