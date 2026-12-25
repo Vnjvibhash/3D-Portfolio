@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
+import { getSiteDescription, getSiteTitle } from '@/lib/seo';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${PORTFOLIO_DATA.identity.fullName} — macOS Liquid Glass Portfolio`,
+    name: getSiteTitle(),
     short_name: PORTFOLIO_DATA.identity.firstName,
-    description: `${PORTFOLIO_DATA.identity.role}. ${PORTFOLIO_DATA.identity.tagline}`,
+    description: getSiteDescription(),
     start_url: '/',
     display: 'standalone',
     background_color: '#09090d',

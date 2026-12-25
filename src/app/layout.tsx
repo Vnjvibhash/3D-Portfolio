@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { OSProvider } from '@/context/OSContext';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
-import { getSeoKeywords, getSiteUrl } from '@/lib/seo';
+import { getSeoKeywords, getSiteDescription, getSiteTitle, getSiteUrl } from '@/lib/seo';
 import '@/styles/tokens.css';
 import '@/styles/liquid-glass.css';
 import '@/styles/globals.css';
 
 const siteUrl = getSiteUrl();
-const siteTitle = `${PORTFOLIO_DATA.identity.fullName} — macOS Liquid Glass Portfolio`;
-const siteDescription = `${PORTFOLIO_DATA.identity.role}. ${PORTFOLIO_DATA.identity.tagline}`;
+const siteTitle = getSiteTitle();
+const siteDescription = getSiteDescription();
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -25,11 +25,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: `%s | ${PORTFOLIO_DATA.identity.fullName}`,
+    template: `%s | ${PORTFOLIO_DATA.identity.fullName} (VivekaJee)`,
   },
   description: siteDescription,
-  applicationName: `${PORTFOLIO_DATA.identity.fullName} — PortfolioOS`,
-  authors: [{ name: PORTFOLIO_DATA.identity.fullName, url: siteUrl }],
+  applicationName: `${PORTFOLIO_DATA.identity.fullName} (VivekaJee)`,
+  authors: [
+    {
+      name: `${PORTFOLIO_DATA.identity.fullName} (VivekaJee / Vnjvibhash)`,
+      url: siteUrl,
+    },
+  ],
   creator: PORTFOLIO_DATA.identity.fullName,
   publisher: PORTFOLIO_DATA.identity.fullName,
   keywords: getSeoKeywords(),
@@ -47,7 +52,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: '/',
-    siteName: `${PORTFOLIO_DATA.identity.fullName} Portfolio`,
+    siteName: `${PORTFOLIO_DATA.identity.fullName} (VivekaJee)`,
     title: siteTitle,
     description: siteDescription,
   },

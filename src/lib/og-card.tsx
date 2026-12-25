@@ -6,7 +6,7 @@ export const OG_IMAGE_SIZE = {
   height: 630,
 };
 
-export const OG_IMAGE_ALT = `${PORTFOLIO_DATA.identity.fullName} — ${PORTFOLIO_DATA.identity.role} | macOS Liquid Glass Portfolio`;
+export const OG_IMAGE_ALT = `${PORTFOLIO_DATA.identity.fullName} (VivekaJee / Vnjvibhash) — ${PORTFOLIO_DATA.identity.role}`;
 
 const CORE_STACK = ['Flutter', 'Next.js', 'React', 'Node.js', 'Kotlin', 'Firebase'];
 
@@ -79,7 +79,7 @@ export function createPortfolioOgImageResponse() {
                 marginLeft: '8px',
               }}
             >
-              {`PortfolioOS 26.2 — Finder · ${PORTFOLIO_DATA.identity.handle}`}
+              {`PortfolioOS 26.2 · ${PORTFOLIO_DATA.identity.handle} · Vnjvibhash`}
             </div>
           </div>
 

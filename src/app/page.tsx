@@ -1,6 +1,7 @@
+import Link from 'next/link';
 import { DesktopShell } from '@/components/Desktop/DesktopShell';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
-import { buildPortfolioJsonLd, getSiteUrl } from '@/lib/seo';
+import { buildPortfolioJsonLd, getSiteUrl, serializeJsonLd } from '@/lib/seo';
 
 export default function HomePage() {
   const siteUrl = getSiteUrl();
@@ -10,20 +11,43 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-        }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <header className="sr-only">
         <h1>
-          {PORTFOLIO_DATA.identity.fullName} — {PORTFOLIO_DATA.identity.role}
+          {PORTFOLIO_DATA.identity.fullName} (VivekaJee · Vnjvibhash) —{' '}
+          {PORTFOLIO_DATA.identity.role}
         </h1>
-        <p>{PORTFOLIO_DATA.identity.tagline}</p>
+        <p>
+          Official portfolio of Vivek Kumar, also known as VivekaJee, Viveka Jee, Vnj
+          Vibhash, and Vnjvibhash. {PORTFOLIO_DATA.identity.tagline}
+        </p>
         <p>
           Based in {PORTFOLIO_DATA.identity.location}.{' '}
           {PORTFOLIO_DATA.identity.availability}.
         </p>
+
+        <nav aria-label="Portfolio sections">
+          <ul>
+            <li>
+              <Link href="/projects">
+                All Projects ({PORTFOLIO_DATA.projects.length})
+              </Link>
+            </li>
+            <li>
+              <Link href="/experience">Experience, Education &amp; Skills</Link>
+            </li>
+            {PORTFOLIO_DATA.projects.map((project) => (
+              <li key={project.id}>
+                <Link href={`/projects/${project.id}`}>
+                  {project.title} — {project.subtitle}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <nav aria-label="Social and External Profiles">
           <ul>
             {PORTFOLIO_DATA.socials
@@ -55,13 +79,18 @@ export default function HomePage() {
         >
           <section>
             <h2>
-              {PORTFOLIO_DATA.identity.fullName} ({PORTFOLIO_DATA.identity.handle})
+              {PORTFOLIO_DATA.identity.fullName} — VivekaJee · Viveka Jee · Vnj Vibhash
+              (Vnjvibhash)
             </h2>
             <p>{PORTFOLIO_DATA.identity.role}</p>
             <p>{PORTFOLIO_DATA.identity.tagline}</p>
             {PORTFOLIO_DATA.identity.bio.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
+            <p>
+              <Link href="/projects">Browse All Projects</Link> ·{' '}
+              <Link href="/experience">View Experience &amp; Skills</Link>
+            </p>
           </section>
 
           <section>
@@ -81,14 +110,16 @@ export default function HomePage() {
             <ul>
               {PORTFOLIO_DATA.projects.map((project) => (
                 <li key={project.id}>
-                  <strong>{project.title}</strong> ({project.category}, {project.year}):{' '}
-                  {project.summary}{' '}
+                  <Link href={`/projects/${project.id}`}>
+                    <strong>{project.title}</strong>
+                  </Link>{' '}
+                  ({project.category}, {project.year}): {project.summary}{' '}
                   {(project.liveUrl || project.repoUrl) && (
                     <a
                       href={project.liveUrl || project.repoUrl}
                       rel="noopener noreferrer"
                     >
-                      View Project
+                      Live / Repo
                     </a>
                   )}
                 </li>

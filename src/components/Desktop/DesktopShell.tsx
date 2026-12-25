@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { DesktopIcons } from '@/components/Desktop/DesktopIcons';
 import { DesktopWidgets } from '@/components/Desktop/DesktopWidgets';
 import { WallpaperLayer } from '@/components/Desktop/WallpaperLayer';
@@ -16,12 +16,50 @@ import { NotificationCenter } from '@/components/Overlays/NotificationCenter';
 import { Spotlight } from '@/components/Overlays/Spotlight';
 import { WelcomeBanner } from '@/components/Overlays/WelcomeBanner';
 import { WindowManager } from '@/components/Window/WindowManager';
+import { APP_REGISTRY } from '@/data/apps';
 import { useOS } from '@/context/OSContext';
+import type { AppId } from '@/types/os';
 import styles from './DesktopShell.module.css';
 
 export function DesktopShell() {
-  const { openContextMenu, setSelectedDesktopIcon, toastMessage } = useOS();
+  const {
+    openApp,
+    openContextMenu,
+    setSelectedDesktopIcon,
+    setWelcomeOpen,
+    toastMessage,
+  } = useOS();
   const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const appParam = params.get('app');
+    if (!appParam || !(appParam in APP_REGISTRY)) return;
+
+    const appId = appParam as AppId;
+    const projectId = params.get('project') ?? undefined;
+    const finderFolder = params.get('folder') ?? undefined;
+    const sectionParam = params.get('section');
+    const aboutSection =
+      sectionParam === 'overview' ||
+      sectionParam === 'experience' ||
+      sectionParam === 'education' ||
+      sectionParam === 'specs'
+        ? sectionParam
+        : undefined;
+
+    const timer = window.setTimeout(() => {
+      setWelcomeOpen(false);
+      openApp(appId, {
+        projectId,
+        finderFolder,
+        aboutSection,
+      });
+      window.history.replaceState(null, '', '/');
+    }, 40);
+
+    return () => window.clearTimeout(timer);
+  }, [openApp, setWelcomeOpen]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = rootRef.current;
