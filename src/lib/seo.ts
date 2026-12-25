@@ -14,18 +14,41 @@ export const BRAND_ALIASES = [
   'Vnjvibhash',
 ] as const;
 
+export const FREELANCE_SERVICES = [
+  {
+    name: 'Freelance Cross-Platform Mobile App Development',
+    description:
+      'Production Flutter, Dart, and React Native apps for Android and iOS with Firebase, Drift SQLite, payments, and Play Store deployment.',
+  },
+  {
+    name: 'Freelance Full-Stack Web & Next.js Development',
+    description:
+      'SEO-optimized Next.js, React, TypeScript web platforms, SaaS dashboards, admin portals, and e-commerce storefronts.',
+  },
+  {
+    name: 'Freelance Backend & REST API Architecture',
+    description:
+      'Scalable Node.js, Express, Fastify, Django, Laravel, PostgreSQL, and MongoDB APIs with JWT authentication and cloud integrations.',
+  },
+  {
+    name: 'Native Android (Kotlin & Java) App Engineering',
+    description:
+      'High-performance native Android applications integrating Gemini AI, telephony services, Play Billing, and security/privacy tools.',
+  },
+] as const;
+
 /**
- * Returns the primary website title describing Vivek's name, primary alias, and role.
+ * Returns the primary website title describing Vivek's name, primary alias, and freelance role.
  */
 export function getSiteTitle(): string {
-  return `${PORTFOLIO_DATA.identity.fullName} (VivekaJee) — ${PORTFOLIO_DATA.identity.role}`;
+  return `${PORTFOLIO_DATA.identity.fullName} (VivekaJee) — Freelance Software, Mobile & Web Developer`;
 }
 
 /**
- * Returns the primary meta description covering brand aliases and engineering work.
+ * Returns the primary meta description covering brand aliases, freelance hiring, and stack.
  */
 export function getSiteDescription(): string {
-  return 'Official portfolio of Vivek Kumar (VivekaJee, Viveka Jee, Vnj Vibhash / Vnjvibhash) — designing next-gen mobile apps, web platforms & scalable backends.';
+  return 'Hire Vivek Kumar (VivekaJee, Viveka Jee, Vnj Vibhash / Vnjvibhash) — Freelance Mobile, Web & Backend Developer shipping Flutter, Next.js & Node.js apps.';
 }
 
 /**
@@ -56,21 +79,30 @@ export function getSeoKeywords(): string[] {
     ...BRAND_ALIASES,
     'vivekajee',
     'vnjvibhash',
+    'Freelancer',
+    'Freelance Software Developer',
+    'Freelance Mobile App Developer',
+    'Freelance Flutter Developer',
+    'Freelance Next.js Developer',
+    'Freelance Full-Stack Developer',
+    'Freelance Backend Developer',
+    'Hire Freelance Developer India',
+    'Freelance Developer Bengaluru',
+    'Remote Software Engineer',
     'Innovateria',
-    'Software Developer',
     'Mobile App Developer',
     'Backend Architect',
-    'Full-Stack Developer',
     'Flutter Developer',
     'Next.js Developer',
     'React Developer',
     'Node.js Developer',
     'Android Kotlin Developer',
     'Java Developer',
+    'Django Developer',
+    'PostgreSQL',
+    'Gemini AI',
     'TypeScript',
     'Firebase',
-    'Laravel',
-    'REST APIs',
     'Bengaluru India',
   ];
 
@@ -167,6 +199,17 @@ function buildPersonEntity(siteUrl: string) {
         name: edu.institution,
       },
     })),
+    seeks: {
+      '@type': 'Demand',
+      name: 'Freelance mobile app development, Next.js web projects, backend architecture, and remote developer contracts',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'freelance inquiries',
+      email: PORTFOLIO_DATA.identity.email,
+      telephone: PORTFOLIO_DATA.identity.phone,
+      availableLanguage: ['English', 'Hindi'],
+    },
     award: [
       'Academic Gold Medalist, Chandigarh University (2022–23)',
       '1st Runner-Up, Rajasthan IT Day Hackathon (2023)',
@@ -198,6 +241,44 @@ function buildSoftwareAppEntity(siteUrl: string, project: PortfolioProject) {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
+    },
+  };
+}
+
+function buildFreelanceServiceEntity(siteUrl: string) {
+  return {
+    '@type': 'ProfessionalService',
+    '@id': `${siteUrl}/#service`,
+    name: getSiteTitle(),
+    url: siteUrl,
+    image: `${siteUrl}${PORTFOLIO_DATA.identity.avatarPath}`,
+    description: getSiteDescription(),
+    provider: { '@id': `${siteUrl}/#person` },
+    serviceType: [
+      'Freelance Software Development',
+      'Freelance Mobile App Development',
+      'Freelance Flutter & Android Engineering',
+      'Freelance Next.js & Full-Stack Web Development',
+      'Freelance Backend & API Architecture',
+    ],
+    areaServed: ['Bengaluru', 'India', 'Worldwide'],
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: siteUrl,
+      email: PORTFOLIO_DATA.identity.email,
+      telephone: PORTFOLIO_DATA.identity.phone,
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Freelance Engineering Services',
+      itemListElement: FREELANCE_SERVICES.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.name,
+          description: service.description,
+        },
+      })),
     },
   };
 }
@@ -250,6 +331,7 @@ export function buildPortfolioJsonLd(siteUrl: string) {
         mainEntity: { '@id': personId },
       },
       buildPersonEntity(siteUrl),
+      buildFreelanceServiceEntity(siteUrl),
       {
         '@type': 'ItemList',
         '@id': projectsId,
@@ -343,6 +425,7 @@ export function buildExperienceJsonLd(siteUrl: string) {
         isPartOf: { '@id': `${siteUrl}/#website` },
         mainEntity: buildPersonEntity(siteUrl),
       },
+      buildFreelanceServiceEntity(siteUrl),
     ],
   };
 }

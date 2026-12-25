@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import { DesktopShell } from '@/components/Desktop/DesktopShell';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
-import { buildPortfolioJsonLd, getSiteUrl, serializeJsonLd } from '@/lib/seo';
+import {
+  FREELANCE_SERVICES,
+  buildPortfolioJsonLd,
+  getSiteUrl,
+  serializeJsonLd,
+} from '@/lib/seo';
 
 export default function HomePage() {
   const siteUrl = getSiteUrl();
@@ -16,16 +21,17 @@ export default function HomePage() {
 
       <header className="sr-only">
         <h1>
-          {PORTFOLIO_DATA.identity.fullName} (VivekaJee · Vnjvibhash) —{' '}
-          {PORTFOLIO_DATA.identity.role}
+          {PORTFOLIO_DATA.identity.fullName} (VivekaJee · Vnjvibhash) — Freelance
+          Software, Mobile &amp; Web Developer
         </h1>
         <p>
-          Official portfolio of Vivek Kumar, also known as VivekaJee, Viveka Jee, Vnj
-          Vibhash, and Vnjvibhash. {PORTFOLIO_DATA.identity.tagline}
+          Hire Vivek Kumar (also known as VivekaJee, Viveka Jee, Vnj Vibhash, and
+          Vnjvibhash) as a freelance mobile app developer, Next.js full-stack
+          developer, and backend architect. {PORTFOLIO_DATA.identity.tagline}
         </p>
         <p>
-          Based in {PORTFOLIO_DATA.identity.location}.{' '}
-          {PORTFOLIO_DATA.identity.availability}.
+          Services: {FREELANCE_SERVICES.map((s) => s.name).join('; ')}. Based in{' '}
+          {PORTFOLIO_DATA.identity.location} ({PORTFOLIO_DATA.identity.availability}).
         </p>
 
         <nav aria-label="Portfolio sections">
@@ -87,6 +93,13 @@ export default function HomePage() {
             {PORTFOLIO_DATA.identity.bio.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
+            <p>
+              <strong>Freelance Software, Mobile &amp; Web Developer</strong> —{' '}
+              {PORTFOLIO_DATA.identity.availability}. Contact:{' '}
+              <a href={`mailto:${PORTFOLIO_DATA.identity.email}`}>
+                {PORTFOLIO_DATA.identity.email}
+              </a>
+            </p>
             <p>
               <Link href="/projects">Browse All Projects</Link> ·{' '}
               <Link href="/experience">View Experience &amp; Skills</Link>

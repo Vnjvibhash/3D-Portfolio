@@ -65,9 +65,9 @@ interface FinderEntry {
 const FOLDER_LABELS: Record<FinderFilter, string> = {
   'all-site': 'Entire Website',
   apps: 'Website Sections & Apps',
-  all: 'All Projects (12)',
+  all: `All Projects (${PORTFOLIO_DATA.projects.length})`,
   featured: 'Featured Projects',
-  experience: 'Work Experience (10)',
+  experience: `Work Experience (${PORTFOLIO_DATA.experience.length})`,
   education: 'Education & Honors',
   skills: 'Tech Stack & Skills',
   links: 'Contact & Social Links',

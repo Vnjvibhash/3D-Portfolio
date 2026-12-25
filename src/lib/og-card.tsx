@@ -6,7 +6,7 @@ export const OG_IMAGE_SIZE = {
   height: 630,
 };
 
-export const OG_IMAGE_ALT = `${PORTFOLIO_DATA.identity.fullName} (VivekaJee / Vnjvibhash) — ${PORTFOLIO_DATA.identity.role}`;
+export const OG_IMAGE_ALT = `${PORTFOLIO_DATA.identity.fullName} (VivekaJee / Vnjvibhash) — Freelance Software, Mobile & Web Developer`;
 
 const CORE_STACK = ['Flutter', 'Next.js', 'React', 'Node.js', 'Kotlin', 'Firebase'];
 

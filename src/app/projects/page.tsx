@@ -14,15 +14,14 @@ export const metadata: Metadata = {
   description: `Explore ${PORTFOLIO_DATA.projects.length} production mobile apps, Next.js and React platforms, and Node.js backend systems engineered by ${PORTFOLIO_DATA.identity.fullName}.`,
   keywords: [
     'Vivek Kumar Projects',
+    'Freelance Developer Portfolio',
+    'Freelance Flutter Developer',
+    'Freelance Next.js Projects',
     'VivekaJee',
     'Viveka Jee',
     'Vnj Vibhash',
     'Vnjvibhash',
-    'Flutter E-Commerce App',
-    'Android Status Saver',
     'Innovateria',
-    'Next.js Portfolio Projects',
-    'Node.js REST API',
   ],
   alternates: {
     canonical: '/projects',

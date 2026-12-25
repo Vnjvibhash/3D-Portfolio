@@ -2,13 +2,22 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PortfolioPageShell } from '@/components/SEO/PortfolioPageShell';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
-import { buildExperienceJsonLd, getSiteUrl, serializeJsonLd } from '@/lib/seo';
+import {
+  FREELANCE_SERVICES,
+  buildExperienceJsonLd,
+  getSiteUrl,
+  serializeJsonLd,
+} from '@/lib/seo';
 import styles from '@/app/seo-pages.module.css';
 
 export const metadata: Metadata = {
-  title: 'Experience, Education & Engineering Skills',
-  description: `Career timeline, leadership roles at Cogent E Services and Innovateria, Academic Gold Medal at Chandigarh University, and full-stack technical skills of ${PORTFOLIO_DATA.identity.fullName}.`,
+  title: 'Freelance Experience, Services & Engineering Skills',
+  description: `Hire ${PORTFOLIO_DATA.identity.fullName} (VivekaJee / Vnjvibhash) — Freelance Mobile, Next.js & Backend Developer with experience at Cogent E Services and Innovateria.`,
   keywords: [
+    'Freelance Software Developer',
+    'Freelance Mobile App Developer India',
+    'Freelance Flutter Developer Bengaluru',
+    'Freelance Next.js Developer',
     'Vivek Kumar Experience',
     'VivekaJee',
     'Viveka Jee',
@@ -17,7 +26,6 @@ export const metadata: Metadata = {
     'Cogent E Services Vivek Kumar',
     'Innovateria Founder',
     'Chandigarh University Gold Medalist',
-    'Flutter Kotlin Node.js Skills',
   ],
   alternates: {
     canonical: '/experience',
@@ -80,11 +88,47 @@ export default function ExperiencePage() {
           <Link href="/?app=about&section=experience" className={styles.ctaButton}>
             Open Interactive Timeline
           </Link>
+          <a
+            href={`mailto:${PORTFOLIO_DATA.identity.email}?subject=Freelance%20Project%20Inquiry`}
+            className={styles.secondaryButton}
+          >
+            Hire for Freelance Project
+          </a>
           <Link href="/projects" className={styles.secondaryButton}>
             Browse All Projects
           </Link>
         </div>
       </section>
+
+      <h2 className={styles.sectionHeading}>
+        Freelance Development Services
+      </h2>
+      <div className={styles.grid}>
+        {FREELANCE_SERVICES.map((service) => (
+          <section key={service.name} className={styles.card}>
+            <div>
+              <h3 className={styles.cardTitle}>{service.name}</h3>
+              <p className={styles.cardBody}>{service.description}</p>
+            </div>
+            <div className={styles.cardFooter}>
+              <a
+                href={`mailto:${PORTFOLIO_DATA.identity.email}`}
+                className={styles.inlineLink}
+              >
+                Email Inquiry →
+              </a>
+              <a
+                href="https://wa.me/917762974716"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.inlineLink}
+              >
+                WhatsApp
+              </a>
+            </div>
+          </section>
+        ))}
+      </div>
 
       <h2 className={styles.sectionHeading}>
         Work Experience ({PORTFOLIO_DATA.experience.length})

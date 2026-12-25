@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
-import { getSiteDescription, getSiteTitle, getSiteUrl } from '@/lib/seo';
+import {
+  FREELANCE_SERVICES,
+  getSiteDescription,
+  getSiteTitle,
+  getSiteUrl,
+} from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -23,6 +28,11 @@ export function GET() {
     `- **Email:** ${PORTFOLIO_DATA.identity.email}`,
     `- **GitHub:** https://github.com/Vnjvibhash/`,
     `- **LinkedIn:** https://www.linkedin.com/in/vivekajee/`,
+    '',
+    '## Freelance Services & Hiring',
+    ...FREELANCE_SERVICES.map(
+      (service) => `- **${service.name}:** ${service.description}`
+    ),
     '',
     '## Key Site Pages',
     `- [Interactive PortfolioOS Desktop](${siteUrl}/): Full interactive macOS portfolio interface`,
