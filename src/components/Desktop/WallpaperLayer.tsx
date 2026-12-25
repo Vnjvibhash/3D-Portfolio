@@ -13,7 +13,7 @@ export function WallpaperLayer() {
     <div
       className={`${styles.wallpaperRoot} ${styles[wallpaper]} ${
         theme === 'dark' ? styles.darkMode : styles.lightMode
-      }`}
+      } no-print`}
       aria-hidden="true"
     >
       {/* Animated fluid liquid ribbons & caustic blobs */}

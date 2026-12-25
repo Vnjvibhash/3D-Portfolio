@@ -38,6 +38,7 @@ export function GET() {
     `- [Interactive PortfolioOS Desktop](${siteUrl}/): Full interactive macOS portfolio interface`,
     `- [Projects Directory](${siteUrl}/projects): Overview of ${PORTFOLIO_DATA.projects.length} production mobile, web, and backend projects`,
     `- [Experience, Education & Skills](${siteUrl}/experience): Career timeline, Chandigarh University Gold Medal credentials, and tech stack`,
+    `- [ATS Resume (PDF)](${siteUrl}/Vivek_Kumar_ATS_Resume.pdf): Single-column ATS-friendly downloadable resume`,
     '',
     '## Featured Software & Mobile Projects',
     ...PORTFOLIO_DATA.projects.map(

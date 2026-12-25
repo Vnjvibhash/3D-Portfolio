@@ -85,7 +85,14 @@ export default function ExperiencePage() {
         </div>
 
         <div className={styles.actionRow}>
-          <Link href="/?app=about&section=experience" className={styles.ctaButton}>
+          <a
+            href="/Vivek_Kumar_ATS_Resume.pdf"
+            download="Vivek_Kumar_ATS_Resume.pdf"
+            className={styles.ctaButton}
+          >
+            Download ATS Resume (PDF)
+          </a>
+          <Link href="/?app=about&section=experience" className={styles.secondaryButton}>
             Open Interactive Timeline
           </Link>
           <a

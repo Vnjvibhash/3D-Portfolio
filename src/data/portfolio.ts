@@ -980,7 +980,7 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
       id: 'exp-cogent-patl',
       role: 'Project Assistant Team Leader',
       company: 'Cogent E Services',
-      period: 'Oct 2026 — Present · 3 mos',
+      period: 'Oct 2025 — Present · 1 yr 3 mos',
       location: 'Bengaluru, Karnataka, India · On-site',
       type: 'Full-time',
       summary:
@@ -990,6 +990,22 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         'Supporting cross-team alignment and quality benchmarks across customer engagements.',
       ],
       stack: ['Team Leadership', 'Team Management', 'Operations', 'Quality Benchmarks'],
+    },
+    {
+      id: 'exp-cogent-sme',
+      role: 'Subject Matter Expert – Axis Bank',
+      company: 'Cogent E Services',
+      period: 'Oct 2024 — Sep 2025 · 1 yr',
+      location: 'Bangalore Urban, Karnataka, India · On-site',
+      type: 'Full-time',
+      summary:
+        'Enhanced customer experience and operational performance for Axis Bank through structured query-resolution strategies, agent mentoring, and compliance oversight.',
+      achievements: [
+        'Implemented structured query-resolution strategies that improved service efficiency, reduced Average Handling Time (AHT), and boosted Net Promoter Score (NPS).',
+        'Mentored frontline agents, provided process guidance, and enforced strict banking compliance and quality standards.',
+        'Led knowledge-sharing initiatives, streamlined workflows, and resolved complex customer escalations.',
+      ],
+      stack: ['Axis Bank Compliance', 'RCA Analysis', 'Quality Standards', 'Agent Mentoring', 'NPS Growth'],
     },
     {
       id: 'exp-cogent-finance',
@@ -1037,22 +1053,6 @@ export const PORTFOLIO_DATA: PortfolioConfig = {
         'Maintained high client satisfaction through strategic project planning and on-time delivery.',
       ],
       stack: ['Kotlin', 'Flutter', 'Firebase', 'MySQL', 'Google APIs', 'Android & iOS'],
-    },
-    {
-      id: 'exp-cogent-sme',
-      role: 'Subject Matter Expert – Axis Bank',
-      company: 'Cogent E Services',
-      period: 'Oct 2024 — Oct 2026 · 2 yrs 1 mo',
-      location: 'Bangalore Urban, Karnataka, India · On-site',
-      type: 'Full-time',
-      summary:
-        'Enhanced customer experience and operational performance for Axis Bank through structured query-resolution strategies, agent mentoring, and compliance oversight.',
-      achievements: [
-        'Implemented structured query-resolution strategies that improved service efficiency, reduced Average Handling Time (AHT), and boosted Net Promoter Score (NPS).',
-        'Mentored frontline agents, provided process guidance, and enforced strict banking compliance and quality standards.',
-        'Led knowledge-sharing initiatives, streamlined workflows, and resolved complex customer escalations.',
-      ],
-      stack: ['Axis Bank Compliance', 'RCA Analysis', 'Quality Standards', 'Agent Mentoring', 'NPS Growth'],
     },
     {
       id: 'exp-csi-member',

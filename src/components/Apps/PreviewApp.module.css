@@ -5,6 +5,17 @@
   min-height: 0;
 }
 
+.previewToolbar {
+  height: auto;
+  min-height: 46px;
+  padding: 7px 14px;
+  flex-wrap: wrap;
+}
+
+.actionsWrap {
+  flex-wrap: wrap;
+}
+
 .zoomLabel {
   padding: 0 6px;
   font-size: 11.5px;
@@ -12,6 +23,115 @@
   font-variant-numeric: tabular-nums;
   display: inline-flex;
   align-items: center;
+}
+
+.atsBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+/* Single-Column Monochrome ATS Document Layout */
+.atsSheet {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+  gap: 13px;
+}
+
+.atsHeader {
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #111827;
+}
+
+.atsHeader h1 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+}
+
+.atsHeadline {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.atsMeta {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #374151;
+}
+
+.atsSec h2 {
+  margin: 0 0 7px;
+  padding-bottom: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #111827;
+  border-bottom: 1px solid #9ca3af;
+}
+
+.atsSec p {
+  margin: 0 0 5px;
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+.atsBlock {
+  margin-bottom: 9px;
+}
+
+.atsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+  color: #111827;
+}
+
+.atsRow span,
+.atsRow a {
+  font-size: 11px;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.atsRow a {
+  text-decoration: underline;
+}
+
+.atsSubMeta {
+  margin: 1px 0 3px !important;
+  font-size: 11px !important;
+  color: #4b5563 !important;
+}
+
+.atsBlock ul {
+  margin: 2px 0 3px;
+  padding-left: 16px;
+  font-size: 11.6px;
+  line-height: 1.42;
+  color: #1f2937;
+}
+
+.atsStack {
+  margin: 0 !important;
+  font-size: 11px !important;
+  color: #4b5563 !important;
 }
 
 .canvasScroll {
